@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gotcha! Soft Tip Darts Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top, #26293a, #05060a);
+      color: #f5f5f5;
+    }
+
+    h1, h2, h3 {
+      margin: 0.2rem 0 0.6rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    .app-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      background: rgba(10, 12, 20, 0.92);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem 1.5rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-card {
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.14), rgba(80, 250, 123, 0.08));
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .summary-item-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .summary-item-value {
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.7;
+    }
+
+    .step-pill.active {
+      background: linear-gradient(135deg, #50fa7b, #8be9fd);
+      color: #050508;
+      border-color: transparent;
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    .step-pill span.step-index {
+      font-size: 0.7rem;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 999px;
+      padding: 0.05rem 0.45rem;
+    }
+
+    .card {
+      border-radius: 12px;
+      background: rgba(15, 18, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.9rem 1rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-header h2 {
+      font-size: 1rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    label {
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 9, 15, 0.95);
+      color: #f8f8f8;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      transform: scale(0.9);
+      margin-right: 0.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f5f5f5;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #50fa7b, #8be9fd);
+      color: #050508;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .btn.danger {
+      border-color: rgba(255, 99, 132, 0.8);
+      color: #ff99aa;
+    }
+
+    .btn.small {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+
+    th, td {
+      padding: 0.35rem 0.35rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr.highlight-active {
+      background: rgba(80, 250, 123, 0.06);
+    }
+
+    tr.killed {
+      color: #ff99aa;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      opacity: 0.9;
+    }
+
+    .pill.good {
+      border-color: rgba(80, 250, 123, 0.8);
+      color: #b0ffcb;
+    }
+
+    .pill.warn {
+      border-color: rgba(255, 184, 108, 0.9);
+      color: #ffd19a;
+    }
+
+    .pill.bad {
+      border-color: rgba(255, 99, 132, 0.9);
+      color: #ff99aa;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .voice-status {
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
+    .log {
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+      padding-right: 0.4rem;
+    }
+
+    .log-entry {
+      padding: 0.15rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+
+    .log-entry span.player {
+      font-weight: 600;
+    }
+
+    .suggestion-text {
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 0.15rem;
+    }
+
+    /* Dartboard */
+    .dartboard-card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .dartboard-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .dart-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      border-radius: 8px;
+      padding: 0.3rem 0.35rem;
+      background: rgba(255, 255, 255, 0.04);
+      min-width: 52px;
+    }
+
+    .dart-col-label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      text-align: center;
+      margin-bottom: 0.1rem;
+    }
+
+    .dart-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f8f8f8;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .dart-btn:active {
+      transform: scale(0.96);
+      background: rgba(80, 250, 123, 0.2);
+    }
+
+    .dart-special-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .dart-special-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f8f8;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      cursor: pointer;
+    }
+
+    /* Overlay for kill image */
+    #eventOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    #eventOverlay img {
+      max-width: 80vw;
+      max-height: 80vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      animation: overlayPop 0.3s ease-out;
+    }
+
+    @keyframes overlayPop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Voice lines manager */
+    .event-group {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 0.6rem 0.7rem;
+      margin-top: 0.6rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .event-group h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .voiceList {
+      margin-top: 0.4rem;
+    }
+
+    .voice-line-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .voice-line-label {
+      min-width: 2rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0.75rem;
+      }
+      .app-container {
+        padding: 0.9rem 0.85rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <h1>Gotcha! Soft Tip Darts Guide</h1>
+    <p style="font-size:0.85rem; opacity:0.78; margin-top:0.25rem;">
+      Count up from 0 to your target. Avoid busting, hunt for kills, or go straight for the win.
+    </p>
+
+    <!-- SUMMARY -->
+    <div class="summary-card" id="summaryCard">
+      <div>
+        <div class="summary-item-label">Target Score</div>
+        <div class="summary-item-value" id="summaryTarget">301</div>
+      </div>
+      <div>
+        <div class="summary-item-label">Players</div>
+        <div class="summary-item-value" id="summaryPlayers">0</div>
+      </div>
+      <div>
+        <div class="summary-item-label">Kills</div>
+        <div class="summary-item-value" id="summaryKills">Enabled</div>
+      </div>
+      <div>
+        <div class="summary-item-label">Bust Rule</div>
+        <div class="summary-item-value" id="summaryBust">Enabled</div>
+      </div>
+      <div>
+        <div class="summary-item-label">Suggestion Priority</div>
+        <div class="summary-item-value" id="summaryPriority">Finish first</div>
+      </div>
+    </div>
+
+    <!-- STEPPER -->
+    <div class="stepper">
+      <button class="step-pill active" data-step="1">
+        <span class="step-index">1</span> Game Setup
+      </button>
+      <button class="step-pill" data-step="2">
+        <span class="step-index">2</span> Players & Scores
+      </button>
+      <button class="step-pill" data-step="3">
+        <span class="step-index">3</span> Turn Helper & Suggestions
+      </button>
+    </div>
+
+    <!-- STEP 1: GAME SETUP -->
+    <section class="card" id="step1">
+      <div class="card-header">
+        <h2>Step 1 · Game Setup</h2>
+        <div class="card-subtitle">
+          Choose target score and rules for this Gotcha! game.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="targetScore">Target score</label>
+          <input type="number" id="targetScore" min="101" max="10000" value="301">
+          <div class="hint">Common: 301, 401, 501, 701…</div>
+        </div>
+        <div class="stack">
+          <label>Rules</label>
+          <label>
+            <input type="checkbox" id="allowKills" checked>
+            Allow kills (match an opponent’s total score → reset them to 0)
+          </label>
+          <label>
+            <input type="checkbox" id="applyBust" checked>
+            Bust on going over target (score reverts to start of turn)
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="prioritySelect">Suggestion priority</label>
+          <select id="prioritySelect">
+            <option value="finish">Finish first (win if possible, else best score)</option>
+            <option value="kill">Kill first (reset opponents if possible)</option>
+            <option value="balanced">Balanced (finish, then kill, then score)</option>
+            <option value="points">Points only (ignore kills, just big scores)</option>
+          </select>
+          <div class="hint">Affects how suggested routes are chosen.</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="toStep2Btn">Next · Players »</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: PLAYERS -->
+    <section class="card" id="step2" style="display:none;">
+      <div class="card-header">
+        <h2>Step 2 · Players & Scores</h2>
+        <div class="card-subtitle">
+          Add players and track their current scores & genders.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="newPlayerName">New player name</label>
+          <input type="text" id="newPlayerName" placeholder="e.g. Kevin">
+        </div>
+        <div>
+          <label for="newPlayerGender">Gender</label>
+          <select id="newPlayerGender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label>&nbsp;</label>
+          <div class="btn-row">
+            <button class="btn primary" id="addPlayerBtn">Add Player</button>
+            <button class="btn small" id="resetScoresBtn">Reset all scores</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="playersTableContainer"></div>
+
+      <div class="btn-row">
+        <button class="btn" id="backToStep1Btn">« Back · Setup</button>
+        <button class="btn primary" id="toStep3Btn">Next · Turn Helper »</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: TURN HELPER -->
+    <section class="card" id="step3" style="display:none;">
+      <div class="card-header">
+        <h2>Step 3 · Turn Helper & Suggestions</h2>
+        <div class="card-subtitle">
+          Record turns, apply Gotcha rules, and get next-turn advice.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="activePlayerSelect">Active player</label>
+          <select id="activePlayerSelect"></select>
+          <div class="hint">Who is throwing this turn?</div>
+        </div>
+        <div>
+          <label for="turnNote">Optional note</label>
+          <input type="text" id="turnNote" placeholder="e.g. Going for T20, T19, Bull">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Dart scores this turn</label>
+          <div class="form-row" style="margin-bottom:0.25rem;">
+            <input type="number" id="dart1" min="0" max="60" placeholder="Dart 1">
+            <input type="number" id="dart2" min="0" max="60" placeholder="Dart 2">
+            <input type="number" id="dart3" min="0" max="60" placeholder="Dart 3">
+          </div>
+          <div class="hint">Enter total points per dart (e.g. T20 = 60, D18 = 36, Bull = 50).</div>
+        </div>
+        <div class="stack">
+          <label>Voice input (optional)</label>
+          <div class="btn-row">
+            <button class="btn small" id="voiceBtn">🎙️ Start voice</button>
+            <span class="voice-status" id="voiceStatus">Idle</span>
+          </div>
+          <div class="hint">
+            Say three numbers like “60 60 20” to fill dart scores.
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="applyTurnBtn">Apply Turn</button>
+        <button class="btn" id="suggestRouteBtn">Suggest Route</button>
+      </div>
+
+      <div class="form-row" style="margin-top:0.8rem;">
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h3 style="font-size:0.95rem;">Suggested Route</h3>
+            <span class="pill good" id="suggestionBadge">Ready</span>
+          </div>
+          <div class="suggestion-text" id="suggestionText">
+            Choose an active player and hit “Suggest Route” to see a recommended 3-dart plan.
+          </div>
+          <div class="hint">
+            Uses common segments (S, D, T, Bull, Outer Bull) and respects busts & your priority.
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h3 style="font-size:0.95rem;">Turn Log</h3>
+          </div>
+          <div class="log" id="turnLog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DARTBOARD -->
+    <section class="card" id="dartboardCard">
+      <div class="dartboard-card-title">
+        <h2 style="font-size:1rem;">Interactive Dartboard</h2>
+        <span class="pill">Tap segments to fill darts</span>
+      </div>
+      <div class="card-subtitle" style="margin-bottom:0.3rem;">
+        On iPad, just tap T17 instead of typing 51. Values go into the next empty dart box.
+      </div>
+
+      <div id="dartboardGrid" class="dartboard-grid"></div>
+
+      <div class="dart-special-row">
+        <button class="dart-special-btn" data-value="25">Outer Bull (25)</button>
+        <button class="dart-special-btn" data-value="50">Bull (50)</button>
+        <button class="dart-special-btn" data-value="0">Miss (0)</button>
+      </div>
+
+      <div class="hint">
+        Tap multiple times to fill Dart 1 → Dart 2 → Dart 3. If all three are filled, the last dart is replaced.
+      </div>
+    </section>
+
+    <!-- VOICE SETTINGS (TTS) -->
+    <section class="card" id="voiceSettings" style="margin-top:0.9rem;">
+      <div class="card-header">
+        <h2>Voice Settings</h2>
+        <div class="card-subtitle">
+          Choose how much the app talks and which voice it uses.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="voiceModeSelect">Voice mode</label>
+          <select id="voiceModeSelect">
+            <option value="silent">Silent (no spoken output)</option>
+            <option value="minimal" selected>Minimal (key prompts only)</option>
+            <option value="coach">Coach (detailed coaching)</option>
+          </select>
+          <div class="hint">
+            Silent = no TTS · Minimal = short readouts · Coach = more talking.
+          </div>
+        </div>
+
+        <div>
+          <label for="ttsVoiceSelect">System TTS voice</label>
+          <select id="ttsVoiceSelect"></select>
+          <div class="hint">
+            Uses your browser's built-in voices. Options vary by device.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="ttsRate">Speech speed</label>
+          <input type="range" id="ttsRate" min="0.5" max="1.5" step="0.1" value="1">
+          <div class="hint">Lower = slower, higher = faster.</div>
+        </div>
+        <div>
+          <label for="ttsPitch">Pitch</label>
+          <input type="range" id="ttsPitch" min="0.5" max="1.5" step="0.1" value="1">
+          <div class="hint">Lower = deeper, higher = brighter.</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>
+            <input type="checkbox" id="enableTtsCheckbox" checked>
+            Use system TTS (in addition to uploaded voice lines)
+          </label>
+          <div class="hint">
+            Turn this off if you only want your uploaded announcer clips.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM VOICE LINES (UNLIMITED, GENDER PACKS) -->
+    <section class="card" id="customVoiceLines" style="margin-top:0.9rem;">
+      <div class="card-header">
+        <h2>Custom Voice Lines</h2>
+        <div class="card-subtitle">
+          Unlimited announcer lines per event & gender. Upload clips, play, and remove.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="voicePackGenderSelect">Editing voice pack for gender</label>
+          <select id="voicePackGenderSelect">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+          <div class="hint">
+            All uploads & list below apply to the selected gender pack.
+          </div>
+        </div>
+      </div>
+
+      <!-- INTRO -->
+      <div class="event-group" data-event="intro">
+        <h3>Intro Voice Lines</h3>
+        <div class="buttons-row">
+          <button class="btn small addClipBtn" data-event="intro">+ Add clip(s) for current gender</button>
+          <button class="btn small playRandomBtn" data-event="intro">▶️ Play random (current gender)</button>
+        </div>
+        <div class="voiceList" data-event="intro"></div>
+      </div>
+
+      <!-- KILL -->
+      <div class="event-group" data-event="kill">
+        <h3>Kill Voice Lines</h3>
+        <div class="buttons-row">
+          <button class="btn small addClipBtn" data-event="kill">+ Add clip(s) for current gender</button>
+          <button class="btn small playRandomBtn" data-event="kill">▶️ Play random (current gender)</button>
+        </div>
+        <div class="voiceList" data-event="kill"></div>
+      </div>
+
+      <!-- WIN -->
+      <div class="event-group" data-event="win">
+        <h3>Win Voice Lines</h3>
+        <div class="buttons-row">
+          <button class="btn small addClipBtn" data-event="win">+ Add clip(s) for current gender</button>
+          <button class="btn small playRandomBtn" data-event="win">▶️ Play random (current gender)</button>
+        </div>
+        <div class="voiceList" data-event="win"></div>
+      </div>
+
+      <!-- BUST -->
+      <div class="event-group" data-event="bust">
+        <h3>Bust Voice Lines</h3>
+        <div class="buttons-row">
+          <button class="btn small addClipBtn" data-event="bust">+ Add clip(s) for current gender</button>
+          <button class="btn small playRandomBtn" data-event="bust">▶️ Play random (current gender)</button>
+        </div>
+        <div class="voiceList" data-event="bust"></div>
+      </div>
+
+      <!-- TURN (NO KILL / NO WIN / NO BUST) -->
+      <div class="event-group" data-event="turn">
+        <h3>Normal Turn Voice Lines</h3>
+        <div class="buttons-row">
+          <button class="btn small addClipBtn" data-event="turn">+ Add clip(s) for current gender</button>
+          <button class="btn small playRandomBtn" data-event="turn">▶️ Play random (current gender)</button>
+        </div>
+        <div class="voiceList" data-event="turn"></div>
+      </div>
+
+      <div class="hint" style="margin-top:0.7rem;">
+        Note: uploaded audio is not saved after a page refresh. Hardwired soundpacks in <code>builtInSoundPack</code> are loaded every time.
+      </div>
+    </section>
+
+    <!-- EVENT OVERLAY (KILL IMAGE) -->
+    <section class="card" id="overlayCard" style="margin-top:0.9rem;">
+      <div class="card-header">
+        <h2>Kill Overlay Image</h2>
+        <div class="card-subtitle">
+          Show an image overlay whenever a player gets killed.
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="uploadKillImage">Kill overlay image</label>
+          <input type="file" id="uploadKillImage" accept="image/*">
+          <div class="hint">
+            Shows full-screen for ~1.5 seconds when a kill happens. Perfect for “You got double dipped” memes.
+          </div>
+        </div>
+        <div class="stack">
+          <label>&nbsp;</label>
+          <button class="btn small" id="testKillOverlayBtn">🖼️ Test overlay</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Overlay element -->
+  <div id="eventOverlay">
+    <img id="eventOverlayImg" alt="Event overlay">
+  </div>
+
+  <script>
+    // ---------- GAME STATE ----------
+    const gameState = {
+      target: 301,
+      allowKills: true,
+      bustRule: true,
+      priority: 'finish',
+      players: [],
+      activePlayerId: null,
+      history: []
+    };
+
+    let nextPlayerId = 1;
+
+    const segments = (() => {
+      const segs = [];
+      for (let n = 1; n <= 20; n++) {
+        segs.push({ name: `S${n}`, value: n });
+        segs.push({ name: `D${n}`, value: 2 * n });
+        segs.push({ name: `T${n}`, value: 3 * n });
+      }
+      segs.push({ name: 'Outer Bull', value: 25 });
+      segs.push({ name: 'Bull', value: 50 });
+      return segs;
+    })();
+    const segmentsWithMiss = [{ name: 'Miss', value: 0 }, ...segments];
+
+    const $ = (id) => document.getElementById(id);
+
+    const summaryTargetEl = $('summaryTarget');
+    const summaryPlayersEl = $('summaryPlayers');
+    const summaryKillsEl = $('summaryKills');
+    const summaryBustEl = $('summaryBust');
+    const summaryPriorityEl = $('summaryPriority');
+    const playersTableContainer = $('playersTableContainer');
+    const activePlayerSelect = $('activePlayerSelect');
+    const suggestionTextEl = $('suggestionText');
+    const suggestionBadgeEl = $('suggestionBadge');
+    const turnLogEl = $('turnLog');
+
+const eventOverlay = $('eventOverlay');
+const eventOverlayImg = $('eventOverlayImg');
+
+// Hardwired default overlay image (relative to index.html)
+const KILL_OVERLAY_DEFAULT = 'images/kill_overlay.png';
+let killOverlayUrl = KILL_OVERLAY_DEFAULT;
+
+
+    function updateSummary() {
+      summaryTargetEl.textContent = gameState.target;
+      summaryPlayersEl.textContent = gameState.players.length;
+      summaryKillsEl.textContent = gameState.allowKills ? 'Enabled' : 'Disabled';
+      summaryBustEl.textContent = gameState.bustRule ? 'Enabled' : 'Disabled';
+      let pr = 'Finish first';
+      if (gameState.priority === 'kill') pr = 'Kill first';
+      else if (gameState.priority === 'balanced') pr = 'Balanced';
+      else if (gameState.priority === 'points') pr = 'Points only';
+      summaryPriorityEl.textContent = pr;
+    }
+
+    function renderPlayersTable() {
+      if (gameState.players.length === 0) {
+        playersTableContainer.innerHTML = '<p style="font-size:0.85rem; opacity:0.75;">No players yet. Add at least two players to begin.</p>';
+        activePlayerSelect.innerHTML = '';
+        return;
+      }
+
+      let html = '<table><thead><tr><th>#</th><th>Player</th><th>Gender</th><th>Score</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+      gameState.players.forEach((p, idx) => {
+        const isActive = p.id === gameState.activePlayerId;
+        html += `<tr class="${isActive ? 'highlight-active' : ''}">
+          <td>${idx + 1}</td>
+          <td>${p.name}</td>
+          <td>${p.gender}</td>
+          <td>${p.score}</td>
+          <td>${p.score === 0 ? '<span class="pill bad">Reset</span>' : ''}</td>
+          <td>
+            <button class="btn small" onclick="setActivePlayer(${p.id})">Set active</button>
+            <button class="btn small danger" onclick="removePlayer(${p.id})">Remove</button>
+          </td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      playersTableContainer.innerHTML = html;
+
+      activePlayerSelect.innerHTML = gameState.players
+        .map(p => `<option value="${p.id}" ${p.id === gameState.activePlayerId ? 'selected' : ''}>${p.name} (${p.score})</option>`)
+        .join('');
+
+      if (!gameState.activePlayerId && gameState.players.length > 0) {
+        gameState.activePlayerId = gameState.players[0].id;
+      }
+    }
+
+    window.setActivePlayer = function(id) {
+      gameState.activePlayerId = id;
+      renderPlayersTable();
+      syncActivePlayerSelect();
+    };
+
+    function syncActivePlayerSelect() {
+      if (!activePlayerSelect) return;
+      activePlayerSelect.value = gameState.activePlayerId ?? '';
+    }
+
+    window.removePlayer = function(id) {
+      gameState.players = gameState.players.filter(p => p.id !== id);
+      if (gameState.players.length === 0) {
+        gameState.activePlayerId = null;
+      } else if (!gameState.players.some(p => p.id === gameState.activePlayerId)) {
+        gameState.activePlayerId = gameState.players[0].id;
+      }
+      renderPlayersTable();
+      syncActivePlayerSelect();
+      updateSummary();
+    };
+
+    function addPlayer(name, gender) {
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      const g = gender === 'female' ? 'female' : 'male';
+      const player = { id: nextPlayerId++, name: trimmed, score: 0, gender: g };
+      gameState.players.push(player);
+      if (!gameState.activePlayerId) {
+        gameState.activePlayerId = player.id;
+      }
+      $('newPlayerName').value = '';
+      renderPlayersTable();
+      syncActivePlayerSelect();
+      updateSummary();
+    }
+
+    function resetScores() {
+      gameState.players.forEach(p => (p.score = 0));
+      renderPlayersTable();
+      updateSummary();
+      addLogEntry({
+        system: true,
+        message: 'All scores reset to 0.'
+      });
+    }
+
+    function addLogEntry(entry) {
+      const div = document.createElement('div');
+      div.className = 'log-entry';
+
+      if (entry.system) {
+        div.innerHTML = `<span style="opacity:0.75;">${entry.message}</span>`;
+      } else {
+        const dartsStr = entry.darts.join(', ');
+        const killedStr = entry.killedNames && entry.killedNames.length
+          ? ` | 🔪 Killed: ${entry.killedNames.join(', ')}`
+          : '';
+        const bustStr = entry.bust ? ' | <span style="color:#ff99aa;">Bust</span>' : '';
+        const winStr = entry.win ? ' | 🏆 <strong>WIN</strong>' : '';
+        const noteStr = entry.note ? ` | Note: ${entry.note}` : '';
+        div.innerHTML = `
+          <span class="player">${entry.name}</span>:
+          before <strong>${entry.before}</strong> →
+          after <strong>${entry.after}</strong>
+          | darts: [${dartsStr}]${killedStr}${bustStr}${winStr}${noteStr}
+        `;
+      }
+
+      turnLogEl.prepend(div);
+    }
+
+    // ---------- PRONOUNS ----------
+    function getPronouns(gender) {
+      if (gender === 'male') {
+        return { subj: 'he', obj: 'him', possAdj: 'his', poss: 'his' };
+      } else if (gender === 'female') {
+        return { subj: 'she', obj: 'her', possAdj: 'her', poss: 'hers' };
+      }
+      // fallback (shouldn't be used now)
+      return { subj: 'they', obj: 'them', possAdj: 'their', poss: 'theirs' };
+    }
+
+    // ---------- TTS CONFIG ----------
+    const voiceConfig = {
+      mode: 'minimal',
+      voice: null,
+      rate: 1.0,
+      pitch: 1.0,
+      ttsEnabled: true
+    };
+
+    let availableVoices = [];
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+
+      availableVoices = window.speechSynthesis.getVoices();
+      const ttsVoiceSelect = $('ttsVoiceSelect');
+      if (!ttsVoiceSelect) return;
+
+      ttsVoiceSelect.innerHTML = '';
+
+      availableVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${v.name} (${v.lang})`;
+        ttsVoiceSelect.appendChild(opt);
+      });
+
+      const defaultIndex = availableVoices.findIndex(v => v.lang.startsWith('en'));
+      const chosenIndex = defaultIndex >= 0 ? defaultIndex : 0;
+
+      if (availableVoices[chosenIndex]) {
+        ttsVoiceSelect.value = chosenIndex;
+        voiceConfig.voice = availableVoices[chosenIndex];
+      }
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      if (!voiceConfig.ttsEnabled) return;
+      if (voiceConfig.mode === 'silent') return;
+      if (!text || !text.trim()) return;
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      if (voiceConfig.voice) utter.voice = voiceConfig.voice;
+      utter.rate = voiceConfig.rate;
+      utter.pitch = voiceConfig.pitch;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ---------- VOICE LINES (UNLIMITED SLOTS PER EVENT & GENDER) ----------
+    // Structure: voiceLines[event][gender] = [ url, url, ... ]
+    const voiceLines = {
+      intro: {
+        male: [],
+        female: []
+      },
+      kill: {
+        male: [],
+        female: []
+      },
+      win: {
+        male: [],
+        female: []
+      },
+      bust: {
+        male: [],
+        female: []
+      },
+      // New: normal scoring turn with no kill / win / bust
+      turn: {
+        male: [],
+        female: []
+      }
+    };
+
+    // Base path for built-in soundpack inside your repo
+    // Put your audio files under: sounds/default/
+    const SOUND_PACK_BASE = 'sounds/default';
+
+    // Hard-wired soundpack. Update paths to match your actual filenames.
+    // Example naming pattern:
+    //  intro_male_01.mp3, intro_female_01.mp3, kill_male_01.mp3, etc.
+    const builtInSoundPack = {
+      intro: {
+        male: [
+          `${SOUND_PACK_BASE}/intro_male_01.mp3`,
+          // `${SOUND_PACK_BASE}/intro_male_02.mp3`,
+        ],
+        female: [
+          `${SOUND_PACK_BASE}/intro_female_01.mp3`,
+        ]
+      },
+      kill: {
+        male: [
+          `${SOUND_PACK_BASE}/kill_male_01.mp3`,
+        ],
+        female: [
+          `${SOUND_PACK_BASE}/kill_female_01.mp3`,
+        ]
+      },
+      win: {
+        male: [
+          `${SOUND_PACK_BASE}/win_male_01.mp3`,
+        ],
+        female: [
+          `${SOUND_PACK_BASE}/win_female_01.mp3`,
+        ]
+      },
+      bust: {
+        male: [
+          `${SOUND_PACK_BASE}/bust_male_01.mp3`,
+        ],
+        female: [
+          `${SOUND_PACK_BASE}/bust_female_01.mp3`,
+        ]
+      },
+      // Normal scoring turn (no special event)
+      turn: {
+        male: [
+          `${SOUND_PACK_BASE}/turn_male_01.mp3`,
+        ],
+        female: [
+          `${SOUND_PACK_BASE}/turn_female_01.mp3`,
+        ]
+      }
+    };
+
+    function loadBuiltInSoundPack(pack = builtInSoundPack) {
+      for (const event of Object.keys(pack)) {
+        for (const gender of Object.keys(pack[event])) {
+          const arr = pack[event][gender];
+          if (!Array.isArray(arr)) continue;
+          if (!voiceLines[event] || !voiceLines[event][gender]) continue;
+          voiceLines[event][gender] = voiceLines[event][gender].concat(
+            arr.filter(Boolean)
+          );
+        }
+      }
+    }
+
+    let currentGenderPack = 'male';
+
+    function normalizeGender(g) {
+      return g === 'female' ? 'female' : 'male';
+    }
+
+    function playSpecific(event, gender, index) {
+      const g = normalizeGender(gender);
+      const list = voiceLines[event][g] || [];
+      const src = list[index];
+      if (!src) {
+        alert(`No audio for ${event} line #${index + 1} (${g} pack).`);
+        return;
+      }
+      new Audio(src).play();
+    }
+
+    function playRandom(event, gender) {
+      const primary = normalizeGender(gender);
+      const secondary = primary === 'male' ? 'female' : 'male';
+      const order = [primary, secondary];
+
+      for (const g of order) {
+        const pool = voiceLines[event][g];
+        if (pool && pool.length) {
+          const src = pool[Math.floor(Math.random() * pool.length)];
+          new Audio(src).play();
+          return;
+        }
+      }
+      // no clips found, silently ignore
+    }
+
+    function renderVoiceLists() {
+      const events = ['intro', 'kill', 'win', 'bust', 'turn'];
+      events.forEach(ev => {
+        const container = document.querySelector(`.voiceList[data-event="${ev}"]`);
+        if (!container) return;
+        const list = voiceLines[ev][currentGenderPack] || [];
+        if (!list.length) {
+          container.innerHTML = '<div class="hint">No clips yet for this event & gender.</div>';
+          return;
+        }
+        container.innerHTML = '';
+        list.forEach((src, idx) => {
+          const row = document.createElement('div');
+          row.className = 'voice-line-row';
+          row.innerHTML = `
+            <span class="voice-line-label">#${idx + 1}</span>
+            <button class="btn small" data-action="play" data-event="${ev}" data-index="${idx}">Play</button>
+            <button class="btn small danger" data-action="remove" data-event="${ev}" data-index="${idx}">Remove</button>
+          `;
+          container.appendChild(row);
+        });
+      });
+
+      // Wire play/remove buttons (new DOM each render)
+      document.querySelectorAll('.voice-line-row button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          const event = btn.dataset.event;
+          const index = parseInt(btn.dataset.index, 10);
+          if (action === 'play') {
+            playSpecific(event, currentGenderPack, index);
+          } else if (action === 'remove') {
+            const list = voiceLines[event][currentGenderPack];
+            if (!list) return;
+            list.splice(index, 1);
+            renderVoiceLists();
+          }
+        });
+      });
+    }
+
+    // ---------- OVERLAY ----------
+    function showOverlay(type) {
+      if (type === 'kill' && killOverlayUrl) {
+        eventOverlayImg.src = killOverlayUrl;
+        eventOverlay.style.display = 'flex';
+        setTimeout(() => {
+          eventOverlay.style.display = 'none';
+        }, 1500);
+      }
+    }
+
+    // ---------- SUGGESTION ENGINE ----------
+    function findBestCombo(needed, mode) {
+      let best = null;
+      for (let i = 0; i < segmentsWithMiss.length; i++) {
+        for (let j = 0; j < segmentsWithMiss.length; j++) {
+          for (let k = 0; k < segmentsWithMiss.length; k++) {
+            const a = segmentsWithMiss[i];
+            const b = segmentsWithMiss[j];
+            const c = segmentsWithMiss[k];
+            const sum = a.value + b.value + c.value;
+            if (mode === 'exact') {
+              if (sum !== needed) continue;
+              return { sum, darts: [a, b, c] };
+            } else {
+              if (sum > needed) continue;
+              if (!best || sum > best.sum) {
+                best = { sum, darts: [a, b, c] };
+              }
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function buildDartNames(darts) {
+      return darts
+        .filter(d => d.name !== 'Miss')
+        .map(d => d.name)
+        .join(', ') || 'No scoring darts (all misses)';
+    }
+
+    function suggestRouteForPlayer(player) {
+      const target = gameState.target;
+      const remaining = target - player.score;
+
+      if (remaining <= 0) {
+        return {
+          badge: 'warn',
+          title: 'Already at or above target',
+          text: `This player is already at ${player.score}. If this equals the target, the game is (or should be) over.`
+        };
+      }
+
+      const maxTurn = 180;
+      const priority = gameState.priority;
+
+      let finishCombo = null;
+      if (remaining <= maxTurn) {
+        finishCombo = findBestCombo(remaining, 'exact');
+      }
+
+      let killCandidate = null;
+      if (gameState.allowKills) {
+        gameState.players
+          .filter(p => p.id !== player.id)
+          .forEach(op => {
+            const diff = op.score - player.score;
+            if (diff <= 0 || diff > maxTurn) return;
+            if (player.score + diff > target) return;
+            const combo = findBestCombo(diff, 'exact');
+            if (combo) {
+              if (!killCandidate || diff > killCandidate.diff) {
+                killCandidate = { combo, diff, opponent: op };
+              }
+            }
+          });
+      }
+
+      const bestProgressCombo = findBestCombo(Math.min(maxTurn, remaining), 'max');
+
+      if (priority === 'finish' && finishCombo) {
+        return {
+          badge: 'good',
+          title: 'Go for the win!',
+          text: `You need ${remaining} points. Try: <strong>${buildDartNames(finishCombo.darts)}</strong>.`
+        };
+      }
+
+      if (priority === 'kill' && killCandidate) {
+        return {
+          badge: 'warn',
+          title: `Kill ${killCandidate.opponent.name}!`,
+          text: `If you score exactly ${killCandidate.diff}, you’ll reset ${killCandidate.opponent.name} to 0. Suggested darts: <strong>${buildDartNames(killCandidate.combo.darts)}</strong>.`
+        };
+      }
+
+      if (priority === 'balanced') {
+        if (finishCombo) {
+          return {
+            badge: 'good',
+            title: 'Finishing chance',
+            text: `You can win this turn by scoring exactly ${remaining}. Try: <strong>${buildDartNames(finishCombo.darts)}</strong>.`
+          };
+        }
+        if (killCandidate) {
+          return {
+            badge: 'warn',
+            title: `Kill opportunity on ${killCandidate.opponent.name}`,
+            text: `Score exactly ${killCandidate.diff} to reset ${killCandidate.opponent.name} to 0. Suggested darts: <strong>${buildDartNames(killCandidate.combo.darts)}</strong>.`
+          };
+        }
+      }
+
+      if (bestProgressCombo && bestProgressCombo.sum > 0) {
+        return {
+          badge: 'good',
+          title: 'Maximize scoring (no bust)',
+          text: `You can score up to <strong>${bestProgressCombo.sum}</strong> this turn without busting. Suggested darts: <strong>${buildDartNames(bestProgressCombo.darts)}</strong>.`
+        };
+      }
+
+      return {
+        badge: 'warn',
+        title: 'No strong suggestion',
+        text: 'Could not find a meaningful scoring combo under the current constraints. Just aim for solid singles.'
+      };
+    }
+
+    function handleSuggestRoute() {
+      const id = parseInt(activePlayerSelect.value, 10);
+      const player = gameState.players.find(p => p.id === id);
+      if (!player) {
+        suggestionBadgeEl.className = 'pill bad';
+        suggestionBadgeEl.textContent = 'No player selected';
+        suggestionTextEl.innerHTML = 'Add players and select an active player first.';
+        speak('Please select a player first.');
+        return;
+      }
+
+      const result = suggestRouteForPlayer(player);
+      suggestionBadgeEl.className = 'pill ' + result.badge;
+      suggestionBadgeEl.textContent = result.title;
+      suggestionTextEl.innerHTML = result.text;
+
+      if (voiceConfig.mode === 'minimal') {
+        speak(`${player.name}: ${result.title}.`);
+      } else if (voiceConfig.mode === 'coach') {
+        const plainText = result.text.replace(/<[^>]+>/g, '');
+        speak(`${player.name}. ${result.title}. ${plainText}`);
+      }
+    }
+
+    // ---------- APPLY TURN ----------
+    function handleApplyTurn() {
+      if (gameState.players.length === 0) return;
+
+      const id = parseInt(activePlayerSelect.value, 10);
+      const player = gameState.players.find(p => p.id === id);
+      if (!player) return;
+
+      const d1 = parseInt($('dart1').value || '0', 10) || 0;
+      const d2 = parseInt($('dart2').value || '0', 10) || 0;
+      const d3 = parseInt($('dart3').value || '0', 10) || 0;
+      const darts = [d1, d2, d3];
+      const totalTurn = d1 + d2 + d3;
+
+      const before = player.score;
+      let after = before;
+      let bust = false;
+      let killedIds = [];
+      let win = false;
+
+      if (totalTurn === 0) {
+        addLogEntry({
+          name: player.name,
+          before,
+          after,
+          darts,
+          killedNames: [],
+          bust: false,
+          win: false,
+          note: $('turnNote').value.trim()
+        });
+        clearTurnInputs();
+        return;
+      }
+
+      const tentative = before + totalTurn;
+
+      if (gameState.bustRule && tentative > gameState.target) {
+        bust = true;
+        after = before;
+      } else {
+        after = tentative;
+        player.score = after;
+
+        if (gameState.allowKills) {
+          gameState.players.forEach(op => {
+            if (op.id === player.id) return;
+            if (op.score === player.score && op.score !== 0) {
+              op.score = 0;
+              killedIds.push(op.id);
+            }
+          });
+        }
+
+        if (player.score === gameState.target) {
+          win = true;
+          setTimeout(() => {
+            alert(`${player.name} wins Gotcha! with exactly ${gameState.target}.`);
+          }, 50);
+        }
+      }
+
+      const killedPlayers = killedIds
+        .map(id => gameState.players.find(p => p.id === id))
+        .filter(Boolean);
+
+      const killedNames = killedPlayers.map(p => p.name);
+
+      addLogEntry({
+        name: player.name,
+        before,
+        after,
+        darts,
+        killedNames,
+        bust,
+        win,
+        note: $('turnNote').value.trim()
+      });
+
+      // Play clips + overlay (gender-based voice packs)
+      const g = normalizeGender(player.gender);
+      if (bust) {
+        playRandom('bust', g);
+      } else if (win) {
+        playRandom('win', g);
+      } else if (killedNames.length > 0) {
+        playRandom('kill', g);
+        showOverlay('kill');
+      } else if (totalTurn > 0) {
+        // Normal scoring turn (no kill / win / bust)
+        playRandom('turn', g);
+      }
+
+      // TTS summary (still gendered)
+      if (voiceConfig.mode !== 'silent' && voiceConfig.ttsEnabled) {
+        const pron = getPronouns(player.gender);
+        let phrase = `${player.name} just scored ${totalTurn} points.`;
+
+        if (bust) {
+          phrase += ` Bust. ${pron.possAdj} score stays at ${before}.`;
+        } else if (win) {
+          phrase += ` ${pron.subj.charAt(0).toUpperCase() + pron.subj.slice(1)} hit exactly ${gameState.target} and wins the game.`;
+        } else {
+          phrase += ` ${pron.possAdj.charAt(0).toUpperCase() + pron.possAdj.slice(1)} new total is ${after}.`;
+          if (killedNames.length > 0) {
+            phrase += ` ${pron.subj.charAt(0).toUpperCase() + pron.subj.slice(1)} just killed ${killedNames.join(', ')}.`;
+          }
+        }
+
+        if (voiceConfig.mode === 'minimal') {
+          speak(`${player.name}, total ${after}.`);
+        } else if (voiceConfig.mode === 'coach') {
+          speak(phrase);
+        }
+      }
+
+      clearTurnInputs();
+      renderPlayersTable();
+      syncActivePlayerSelect();
+      updateSummary();
+    }
+
+    function clearTurnInputs() {
+      $('dart1').value = '';
+      $('dart2').value = '';
+      $('dart3').value = '';
+      $('turnNote').value = '';
+    }
+
+    // ---------- STT ----------
+    let recognition = null;
+    let listening = false;
+
+    function setupVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        $('voiceStatus').textContent = 'Not supported in this browser.';
+        $('voiceBtn').disabled = true;
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        listening = true;
+        $('voiceStatus').textContent = 'Listening… say three numbers (e.g. "60 60 20")';
+        $('voiceBtn').textContent = '🛑 Stop voice';
+      };
+
+      recognition.onend = () => {
+        listening = false;
+        $('voiceStatus').textContent = 'Idle';
+        $('voiceBtn').textContent = '🎙️ Start voice';
+      };
+
+      recognition.onerror = (e) => {
+        listening = false;
+        $('voiceStatus').textContent = 'Error: ' + e.error;
+        $('voiceBtn').textContent = '🎙️ Start voice';
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        $('voiceStatus').textContent = `Heard: "${transcript}"`;
+        const numbers = transcript
+          .match(/(\d+)/g)
+          ?.map(n => parseInt(n, 10))
+          .filter(n => !isNaN(n)) || [];
+
+        $('dart1').value = numbers[0] ?? '';
+        $('dart2').value = numbers[1] ?? '';
+        $('dart3').value = numbers[2] ?? '';
+
+        if (numbers.length === 0) {
+          $('voiceStatus').textContent += ' (no numbers detected)';
+        }
+      };
+    }
+
+    function toggleVoice() {
+      if (!recognition) return;
+      if (!listening) recognition.start();
+      else recognition.stop();
+    }
+
+    // ---------- INTERACTIVE DARTBOARD ----------
+    function buildDartboardGrid() {
+      const grid = $('dartboardGrid');
+      if (!grid) return;
+
+      const numsTop = [20,19,18,17,16,15,14,13,12,11];
+      const numsBottom = [10,9,8,7,6,5,4,3,2,1];
+
+      function createColumn(n) {
+        const col = document.createElement('div');
+        col.className = 'dart-col';
+        const label = document.createElement('div');
+        label.className = 'dart-col-label';
+        label.textContent = n;
+        col.appendChild(label);
+
+        [['S', n], ['D', 2*n], ['T', 3*n]].forEach(([prefix, val]) => {
+          const btn = document.createElement('button');
+          btn.className = 'dart-btn';
+          btn.textContent = prefix + n;
+          btn.dataset.value = val;
+          btn.addEventListener('click', () => handleDartboardClick(val));
+          col.appendChild(btn);
+        });
+
+        return col;
+      }
+
+      numsTop.forEach(n => grid.appendChild(createColumn(n)));
+      numsBottom.forEach(n => grid.appendChild(createColumn(n)));
+
+      document.querySelectorAll('.dart-special-btn').forEach(btn => {
+        const v = parseInt(btn.dataset.value, 10);
+        btn.addEventListener('click', () => handleDartboardClick(v));
+      });
+    }
+
+    function handleDartboardClick(val) {
+      const inputs = [$('dart1'), $('dart2'), $('dart3')];
+      for (const input of inputs) {
+        if (!input.value) {
+          input.value = val;
+          return;
+        }
+      }
+      inputs[2].value = val;
+    }
+
+    // ---------- STEPPER ----------
+    const stepPills = document.querySelectorAll('.step-pill');
+    const stepSections = {
+      1: null,
+      2: null,
+      3: null
+    };
+
+    function showStep(step) {
+      stepSections[1].style.display = step === 1 ? 'block' : 'none';
+      stepSections[2].style.display = step === 2 ? 'block' : 'none';
+      stepSections[3].style.display = step === 3 ? 'block' : 'none';
+      stepPills.forEach(pill => {
+        pill.classList.toggle('active', parseInt(pill.dataset.step, 10) === step);
+      });
+    }
+
+    // ---------- INIT ----------
+    function init() {
+      stepSections[1] = $('step1');
+      stepSections[2] = $('step2');
+      stepSections[3] = $('step3');
+
+      updateSummary();
+      renderPlayersTable();
+      setupVoice();
+      buildDartboardGrid();
+
+      // Load built-in soundpack from /sounds/default
+      loadBuiltInSoundPack();
+      renderVoiceLists();
+
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      // TTS UI
+      const voiceModeSelect = $('voiceModeSelect');
+      const ttsVoiceSelect = $('ttsVoiceSelect');
+      const ttsRate = $('ttsRate');
+      const ttsPitch = $('ttsPitch');
+      const enableTtsCheckbox = $('enableTtsCheckbox');
+
+      if (voiceModeSelect) {
+        voiceModeSelect.addEventListener('change', (e) => {
+          voiceConfig.mode = e.target.value;
+          if (voiceConfig.mode === 'coach' && voiceConfig.ttsEnabled) {
+            speak('Coach mode enabled. I will talk more during the game.');
+          }
+        });
+      }
+
+      if (ttsVoiceSelect) {
+        ttsVoiceSelect.addEventListener('change', (e) => {
+          const idx = parseInt(e.target.value, 10);
+          if (!isNaN(idx) && availableVoices[idx]) {
+            voiceConfig.voice = availableVoices[idx];
+            if (voiceConfig.ttsEnabled && voiceConfig.mode !== 'silent') {
+              speak(`Using voice ${availableVoices[idx].name}.`);
+            }
+          }
+        });
+      }
+
+      if (ttsRate) {
+        ttsRate.addEventListener('input', (e) => {
+          voiceConfig.rate = parseFloat(e.target.value);
+        });
+      }
+
+      if (ttsPitch) {
+        ttsPitch.addEventListener('input', (e) => {
+          voiceConfig.pitch = parseFloat(e.target.value);
+        });
+      }
+
+      if (enableTtsCheckbox) {
+        enableTtsCheckbox.addEventListener('change', (e) => {
+          voiceConfig.ttsEnabled = e.target.checked;
+          if (!voiceConfig.ttsEnabled) {
+            window.speechSynthesis.cancel();
+          } else if (voiceConfig.mode !== 'silent') {
+            speak('System text to speech enabled.');
+          }
+        });
+      }
+
+      // Gender pack dropdown
+      const voicePackGenderSelect = $('voicePackGenderSelect');
+      if (voicePackGenderSelect) {
+        currentGenderPack = normalizeGender(voicePackGenderSelect.value);
+        voicePackGenderSelect.addEventListener('change', (e) => {
+          currentGenderPack = normalizeGender(e.target.value);
+          renderVoiceLists();
+        });
+      }
+
+      // Add clips buttons
+      document.querySelectorAll('.addClipBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const event = btn.dataset.event;
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = 'audio/*';
+          input.multiple = true;
+          input.style.display = 'none';
+          document.body.appendChild(input);
+          input.addEventListener('change', () => {
+            const files = Array.from(input.files || []);
+            files.forEach(file => {
+              const url = URL.createObjectURL(file);
+              const g = normalizeGender(currentGenderPack);
+              voiceLines[event][g].push(url);
+            });
+            document.body.removeChild(input);
+            renderVoiceLists();
+          });
+          input.click();
+        });
+      });
+
+      // Play random buttons (per event, current gender)
+      document.querySelectorAll('.playRandomBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const event = btn.dataset.event;
+          playRandom(event, currentGenderPack);
+        });
+      });
+
+      // Kill overlay image
+      const uploadKillImage = $('uploadKillImage');
+      const testKillOverlayBtn = $('testKillOverlayBtn');
+
+      if (uploadKillImage) {
+        uploadKillImage.addEventListener('change', () => {
+          const file = uploadKillImage.files[0];
+          if (!file) return;
+          killOverlayUrl = URL.createObjectURL(file);
+        });
+      }
+
+      if (testKillOverlayBtn) {
+        testKillOverlayBtn.addEventListener('click', () => {
+          showOverlay('kill');
+        });
+      }
+
+      if (eventOverlay) {
+        eventOverlay.addEventListener('click', () => {
+          eventOverlay.style.display = 'none';
+        });
+      }
+
+      // Stepper
+      stepPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const step = parseInt(pill.dataset.step, 10);
+          showStep(step);
+        });
+      });
+
+      $('toStep2Btn').addEventListener('click', () => showStep(2));
+      $('backToStep1Btn').addEventListener('click', () => showStep(1));
+      $('toStep3Btn').addEventListener('click', () => showStep(3));
+
+      // Game setup
+      $('targetScore').addEventListener('change', (e) => {
+        const v = parseInt(e.target.value, 10);
+        if (!isNaN(v) && v > 0) {
+          gameState.target = v;
+          updateSummary();
+        }
+      });
+      $('allowKills').addEventListener('change', (e) => {
+        gameState.allowKills = e.target.checked;
+        updateSummary();
+      });
+      $('applyBust').addEventListener('change', (e) => {
+        gameState.bustRule = e.target.checked;
+        updateSummary();
+      });
+      $('prioritySelect').addEventListener('change', (e) => {
+        gameState.priority = e.target.value;
+        updateSummary();
+      });
+
+      // Players
+      $('addPlayerBtn').addEventListener('click', () => {
+        addPlayer(
+          $('newPlayerName').value,
+          $('newPlayerGender').value
+        );
+      });
+      $('newPlayerName').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addPlayer(
+            $('newPlayerName').value,
+            $('newPlayerGender').value
+          );
+        }
+      });
+      $('resetScoresBtn').addEventListener('click', resetScores);
+
+      activePlayerSelect.addEventListener('change', () => {
+        gameState.activePlayerId = parseInt(activePlayerSelect.value, 10);
+        renderPlayersTable();
+        syncActivePlayerSelect();
+      });
+
+      // Turn
+      $('applyTurnBtn').addEventListener('click', handleApplyTurn);
+      $('suggestRouteBtn').addEventListener('click', handleSuggestRoute);
+
+      // STT toggle
+      $('voiceBtn').addEventListener('click', toggleVoice);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
